@@ -1,0 +1,22 @@
+
+# FastAPI backend
+fastapi
+uvicorn[standard]
+
+# Database
+sqlalchemy
+psycopg[binary]
+
+# Configuration and validation
+python-dotenv
+pydantic
+pydantic-settings
+email-validator
+
+# Testing
+pytest
+httpx
+
+# MCP Server & Gemini Agent
+mcp
+google-genai
