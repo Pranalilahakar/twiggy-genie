@@ -75,3 +75,39 @@ sequenceDiagram
     DB-->>B: Synthetic order created
     B-->>F: Placed order and tracking status
 ```
+
+## Data model overview
+
+The application uses PostgreSQL and SQLAlchemy models.
+
+| Model | Responsibility |
+|---|---|
+| User | Authenticated user identity |
+| UserProfile | Diet, allergens, city and budget |
+| Restaurant | Restaurant information |
+| Dish | Menu items |
+| Cart | User shopping cart |
+| CartItem | Items and quantities in the cart |
+| Order | Created order |
+| OrderItem | Items belonging to an order |
+| OrderStatusHistory | Order status changes |
+| OrderPreview | Stored checkout preview and confirmation validity |
+| GenieSession | User-specific conversation history |
+
+A user has a food preference profile and user-scoped application data. Restaurants contain menu dishes. Cart items represent selected dishes. Orders preserve the purchased items and their status history. Order previews are stored separately to support confirmation before order creation.
+
+## Engineering trade-offs
+
+- FastAPI provides typed REST endpoints and automatic API documentation.
+- PostgreSQL provides persistent transactional storage.
+- SQLAlchemy provides database access and model organization.
+- MCP allows external AI clients to use the commerce tools.
+- Gemini provides natural-language understanding but introduces an external availability and quota dependency.
+- Token-based evaluation authentication follows the evaluation contract but is not a full email/password account system.
+- Storing token hashes instead of original tokens reduces exposure of credentials in the database.
+- Preview-first checkout adds a validation step but makes order confirmation explicit.
+- Restaurant and payment integrations are not production integrations; the project demonstrates the application workflow using its available dataset.
+
+## Verification boundaries
+
+Deployment health checks establish service availability, not complete business correctness. The M6 evaluation report distinguishes passed, failed and unverified tasks. Unverified Gemini-dependent tasks must not be counted as successful.

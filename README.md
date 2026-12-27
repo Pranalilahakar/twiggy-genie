@@ -146,3 +146,92 @@ running. They use synthetic profile, cart, preview, and order records.
 - [Evaluation methodology](docs/EVALUATION.md)
 - [Deployment preparation](docs/DEPLOYMENT.md)
 - [Troubleshooting](docs/TROUBLESHOOTING.md)
+
+## Live deployment
+
+- Frontend: https://twiggy-genie-web-blond.vercel.app
+- Backend health: https://twiggy-genie-api-mu.vercel.app/health
+- API documentation: https://twiggy-genie-api-mu.vercel.app/docs
+- OpenAPI schema: https://twiggy-genie-api-mu.vercel.app/openapi.json
+- Remote MCP endpoint: https://twiggy-genie-api-mu.vercel.app/mcp
+
+## Authentication
+
+Twiggy Genie currently uses token-based authentication.
+
+1. `POST /api/eval/token` creates a user profile and returns a bearer token.
+2. The request accepts diet, allergens, city and budget.
+3. Use the returned token in the `Authorization: Bearer <token>` header.
+4. `GET /api/me` retrieves the authenticated user's profile.
+5. `PATCH /api/me` updates the user's city.
+
+This project currently does not provide conventional email/password signup and login endpoints.
+
+Example evaluation profile:
+
+```json
+{
+  "diet": "veg",
+  "allergens": [],
+  "city": "Pune",
+  "budget": 500
+}
+```
+
+## MCP tools
+
+The MCP server exposes nine tools:
+
+- `search_restaurants`
+- `get_menu`
+- `add_to_cart`
+- `remove_from_cart`
+- `view_cart`
+- `preview_order`
+- `place_order`
+- `track_order`
+- `cancel_order`
+
+## Feature and verification status
+
+| Feature | Status |
+|---|---|
+| React frontend deployment | Deployed; homepage checked in incognito |
+| FastAPI backend | Deployed; health endpoint checked |
+| Token authentication | Implemented |
+| Restaurant and menu APIs | Implemented |
+| Cart and order APIs | Implemented |
+| Nine MCP tools | Implemented |
+| Preview-first order confirmation | Implemented |
+| Dietary and allergen safeguards | Implemented; full hidden-test coverage not established |
+| M6 evaluation | Partial; 24 of 25 intents unverified |
+
+## M6 evaluation results
+
+The preserved 25-intent report records:
+
+- 1 passed intent
+- 0 behaviorally failed intents
+- 24 infrastructure-unverified intents due to Gemini transient errors
+- Only 1 intent behaviorally scored
+
+This is not a 100% overall success rate. The full evaluation remains incomplete. Refer to `docs/EVALUATION.md` and `backend/app/evals/reports/`.
+
+## AI usage disclosure
+
+- Gemini is used as the language-model provider for the Genie assistant.
+- ChatGPT was used as a development assistant for planning, debugging, reviewing implementation decisions and documentation.
+
+The developer remains responsible for understanding and validating the application code.
+
+## Known limitations
+
+- Restaurant discovery uses the project's available dataset.
+- Real restaurant-partner fulfilment is not integrated.
+- Live payment processing is not implemented.
+- Gemini availability and free-tier quotas can affect agent requests and evaluation.
+- The full hidden evaluator has not been independently verified.
+
+## Environment configuration
+
+Use `backend/.env.example` as the environment-variable reference. Configure real credentials locally. Never commit `.env` files, API keys or bearer tokens.
