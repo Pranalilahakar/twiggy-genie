@@ -94,7 +94,15 @@ The application uses PostgreSQL and SQLAlchemy models.
 | OrderPreview | Stored checkout preview and confirmation validity |
 | GenieSession | User-specific conversation history |
 
-A user has a food preference profile and user-scoped application data. Restaurants contain menu dishes. Cart items represent selected dishes. Orders preserve the purchased items and their status history. Order previews are stored separately to support confirmation before order creation.
+A user profile stores diet, allergens, city, and budget settings used by discovery and safety checks. This is distinct from the removed Saved Food Preference Memory feature: the application no longer maintains a separately managed list of remembered food preferences. Restaurants contain menu dishes. Cart items represent selected dishes. Orders preserve the purchased items and their status history. Order previews are stored separately to support explicit confirmation before order creation.
+
+## Frontend responsibilities
+
+The React interface provides the Genie chat experience, profile setup, restaurant and menu discovery, cart management, checkout preview, explicit order confirmation, and order history/tracking actions. It calls the authenticated FastAPI endpoints; business validation and ownership enforcement remain on the backend.
+
+## Language behavior
+
+Genie detects common Roman-script Hindi/Hinglish markers and can respond in Hinglish. This affects response language and clarification phrasing, not authorization or commerce validation. Fixed order-preview output remains in English.
 
 ## Engineering trade-offs
 

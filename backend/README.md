@@ -55,6 +55,10 @@ The test configuration fails fast unless the database name is
 database. Gemini tests are mocked; clear `GEMINI_API_KEY` in the test process
 to prevent accidental live requests.
 
+Genie detects common Roman-script Hindi/Hinglish markers to choose the reply
+language and localize ambiguous-request clarifications. This does not change
+request-intent classification. Fixed order-preview output remains in English.
+
 The MCP protocol/authentication checks can be run without starting a server or
 using port 8001:
 

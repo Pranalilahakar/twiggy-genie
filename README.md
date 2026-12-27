@@ -104,7 +104,7 @@ passed, failed, and unverified checks; service failures and timeouts are
 unverified, and visible-text token estimates are not reported as billable
 usage. The original intent dataset is read-only.
 
-The latest preserved report (`m6_report_20261225_232503`) selected 25 intents:
+The latest preserved report (`m6_report_20261225_232503.json` and its CSV) selected 25 of the original 40 intents:
 1 passed, 0 behaviorally failed, and 24 infrastructure-unverified
 (`gemini_transient_error`); only 1 intent was behaviorally scored, and there
 were 0 tool calls. It is not evidence that the full set passed. The report
@@ -177,6 +177,10 @@ Example evaluation profile:
   "budget": 500
 }
 ```
+
+## Genie profile and memory scope
+
+User profiles retain diet, allergen, city, and budget settings used by restaurant discovery and safety checks. The separate Saved Food Preference Memory feature has been removed; Genie does not maintain a separately managed list of remembered food preferences. Roman-script Hindi/Hinglish response support remains available.
 
 ## MCP tools
 

@@ -18,6 +18,7 @@ from app.agent.guardrails import (
     classify_request_intent,
     extract_request_budget,
     extract_request_max_dish_price,
+    is_hinglish,
     sanitize_untrusted_text,
     user_explicitly_confirmed,
     user_explicitly_confirmed_high_value,
@@ -934,11 +935,16 @@ def run_genie_turn(
 
     message = redact_credential_like_text(message)
     sid = session_id or str(uuid4())
+    message_is_hinglish = is_hinglish(message)
     request_intent = classify_request_intent(message)
 
     if request_intent is RequestIntent.AMBIGUOUS:
         reply_text = (
-            "Would you like recommendations, or would you like me to add or "
+            "Aap recommendations chahte hain, ya kisi specific dish ko cart mein "
+            "add karwana ya order karna chahte hain? Cart mein koi badlav karne "
+            "se pehle please clarify karein."
+            if message_is_hinglish
+            else "Would you like recommendations, or would you like me to add or "
             "order a specific dish? Please clarify before I change your cart."
         )
         history, shown_preview_id, session_updated_at = _load_session_state(
@@ -1011,6 +1017,7 @@ def run_genie_turn(
         profile,
         request_budget=request_budget,
         request_max_dish_price=request_max_dish_price,
+        is_hinglish=message_is_hinglish,
     )
     profile_budget = Decimal(str(profile.get("budget", "0")))
     effective_budget = (

@@ -11,9 +11,11 @@ from app.agent import genie
 from app.database import SessionLocal
 from app.agent.guardrails import (
     RequestIntent,
+    build_system_instruction,
     classify_request_intent,
     extract_request_budget,
     extract_request_max_dish_price,
+    is_hinglish,
     user_explicitly_confirmed,
 )
 from app.models import User, UserProfile
@@ -276,6 +278,43 @@ def test_classifies_cart_advice_separately_from_explicit_actions(
     assert classify_request_intent(message) is expected
 
 
+@pytest.mark.parametrize(
+    ("message", "expected"),
+    [
+        ("Mujhe paneer biryani chahiye", True),
+        ("Aapke paas pizza available hai kya?", True),
+        ("Mujhe vegetarian restaurants dikhao", True),
+        ("Is dish ki price kitni hai?", True),
+        ("Please show me pizza", False),
+        ("Can you recommend a restaurant?", False),
+        ("I want to order pizza", False),
+    ],
+)
+def test_detects_common_roman_script_hinglish_without_english_false_positives(
+    message,
+    expected,
+):
+    assert is_hinglish(message) is expected
+
+
+def test_system_instruction_selects_response_language_and_preserves_preview():
+    profile = {"city": "Pune", "diet": "veg", "allergens": [], "budget": 500}
+
+    english_instruction = build_system_instruction(profile)
+    hinglish_instruction = build_system_instruction(
+        profile,
+        is_hinglish=True,
+    )
+
+    assert "RESPONSE LANGUAGE: Reply in English." in english_instruction
+    assert "Roman-script Hinglish" not in english_instruction
+    assert "Reply naturally in Roman-script Hinglish" in hinglish_instruction
+    assert "prices, quantities, API fields, tool arguments, or order statuses" in (
+        hinglish_instruction
+    )
+    assert "Keep fixed order-preview output in English" in hinglish_instruction
+
+
 def test_recommendation_question_cannot_add_to_cart(monkeypatch):
     user = make_agent_user()
     calls = []
@@ -468,6 +507,35 @@ def test_vague_food_request_clarifies_without_any_tool_or_mutation(monkeypatch):
     assert classify_request_intent("something nice") is RequestIntent.AMBIGUOUS
     assert result["status"] == "ok"
     assert "?" in result["reply"]
+    assert result["reply"] == (
+        "Would you like recommendations, or would you like me to add or "
+        "order a specific dish? Please clarify before I change your cart."
+    )
+    assert result["tool_calls"] == []
+    genie.clear_session(user.id, sid)
+
+
+def test_hinglish_ambiguous_request_gets_hinglish_clarification(monkeypatch):
+    user = make_agent_user()
+    sid = f"hinglish-ambiguous-request-{uuid4()}"
+    monkeypatch.setattr(
+        genie,
+        "classify_request_intent",
+        lambda _message: RequestIntent.AMBIGUOUS,
+    )
+
+    result = genie.run_genie_turn(
+        user,
+        "Mujhe kuch accha chahiye",
+        session_id=sid,
+    )
+
+    assert result["status"] == "ok"
+    assert result["reply"] == (
+        "Aap recommendations chahte hain, ya kisi specific dish ko cart mein "
+        "add karwana ya order karna chahte hain? Cart mein koi badlav karne "
+        "se pehle please clarify karein."
+    )
     assert result["tool_calls"] == []
     genie.clear_session(user.id, sid)
 
