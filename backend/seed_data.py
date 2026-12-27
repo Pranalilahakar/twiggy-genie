@@ -6,9 +6,17 @@ from app.database import SessionLocal
 from app.models import Restaurant, Dish
 
 
-# Find the dataset folder
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-DATA_FOLDER = PROJECT_ROOT / "data" / "raw" / "twiggy_genie_v1"
+# Prefer the dataset packaged under the backend project root, falling back to
+# the repository copy for existing local checkouts.
+BACKEND_ROOT = Path(__file__).resolve().parent
+REPOSITORY_ROOT = BACKEND_ROOT.parent
+PACKAGED_DATA_FOLDER = BACKEND_ROOT / "data" / "raw" / "twiggy_genie_v1"
+REPOSITORY_DATA_FOLDER = REPOSITORY_ROOT / "data" / "raw" / "twiggy_genie_v1"
+DATA_FOLDER = (
+    PACKAGED_DATA_FOLDER
+    if PACKAGED_DATA_FOLDER.is_dir()
+    else REPOSITORY_DATA_FOLDER
+)
 
 
 # Read JSON files

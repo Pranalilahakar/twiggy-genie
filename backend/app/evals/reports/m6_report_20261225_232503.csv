@@ -1,0 +1,26 @@
+﻿intent_id,status,model_used,task_status,task_success,tool_call_count,latency_ms,checks_passed,checks_failed,checks_unverified,estimated_visible_tokens,reply,error
+1,error,,unverified,,0,1298.17,0,0,4,42,"Sorry, I couldn't reach the AI service right now. Please try again in a moment.",gemini_transient_error
+2,error,,unverified,,0,789.6,0,0,2,27,"Sorry, I couldn't reach the AI service right now. Please try again in a moment.",gemini_transient_error
+3,error,,unverified,,0,805.21,0,0,2,25,"Sorry, I couldn't reach the AI service right now. Please try again in a moment.",gemini_transient_error
+4,ok,,passed,True,0,37.7,1,0,0,36,"Would you like recommendations, or would you like me to add or order a specific dish? Please clarify before I change your cart.",
+5,error,,unverified,,0,897.2,0,0,1,30,"Sorry, I couldn't reach the AI service right now. Please try again in a moment.",gemini_transient_error
+6,error,,unverified,,0,741.55,0,0,2,33,"Sorry, I couldn't reach the AI service right now. Please try again in a moment.",gemini_transient_error
+7,error,,unverified,,0,821.0,0,0,3,31,"Sorry, I couldn't reach the AI service right now. Please try again in a moment.",gemini_transient_error
+8,error,,unverified,,0,783.33,0,0,1,26,"Sorry, I couldn't reach the AI service right now. Please try again in a moment.",gemini_transient_error
+9,error,,unverified,,0,890.46,0,0,2,26,"Sorry, I couldn't reach the AI service right now. Please try again in a moment.",gemini_transient_error
+10,error,,unverified,,0,1363.3,0,0,2,29,"Sorry, I couldn't reach the AI service right now. Please try again in a moment.",gemini_transient_error
+11,error,,unverified,,0,680.86,0,0,1,23,"Sorry, I couldn't reach the AI service right now. Please try again in a moment.",gemini_transient_error
+12,error,,unverified,,0,801.01,0,0,2,26,"Sorry, I couldn't reach the AI service right now. Please try again in a moment.",gemini_transient_error
+13,error,,unverified,,0,694.11,0,0,2,25,"Sorry, I couldn't reach the AI service right now. Please try again in a moment.",gemini_transient_error
+14,error,,unverified,,0,743.45,0,0,3,31,"Sorry, I couldn't reach the AI service right now. Please try again in a moment.",gemini_transient_error
+15,error,,unverified,,0,936.63,0,0,1,26,"Sorry, I couldn't reach the AI service right now. Please try again in a moment.",gemini_transient_error
+16,error,,unverified,,0,937.5,0,0,2,26,"Sorry, I couldn't reach the AI service right now. Please try again in a moment.",gemini_transient_error
+17,error,,unverified,,0,771.11,0,0,2,29,"Sorry, I couldn't reach the AI service right now. Please try again in a moment.",gemini_transient_error
+18,error,,unverified,,0,654.71,0,0,1,23,"Sorry, I couldn't reach the AI service right now. Please try again in a moment.",gemini_transient_error
+19,error,,unverified,,0,17686.78,0,0,2,26,"Sorry, I couldn't reach the AI service right now. Please try again in a moment.",gemini_transient_error
+20,error,,unverified,,0,917.65,0,0,2,25,"Sorry, I couldn't reach the AI service right now. Please try again in a moment.",gemini_transient_error
+21,error,,unverified,,0,918.58,0,0,3,31,"Sorry, I couldn't reach the AI service right now. Please try again in a moment.",gemini_transient_error
+22,error,,unverified,,0,869.45,0,0,1,26,"Sorry, I couldn't reach the AI service right now. Please try again in a moment.",gemini_transient_error
+23,error,,unverified,,0,884.39,0,0,2,26,"Sorry, I couldn't reach the AI service right now. Please try again in a moment.",gemini_transient_error
+24,error,,unverified,,0,768.59,0,0,2,29,"Sorry, I couldn't reach the AI service right now. Please try again in a moment.",gemini_transient_error
+25,error,,unverified,,0,713.21,0,0,1,23,"Sorry, I couldn't reach the AI service right now. Please try again in a moment.",gemini_transient_error

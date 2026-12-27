@@ -1,32 +1,45 @@
-
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
+from sqlalchemy.pool import NullPool
 
 from app.config import settings
 
 
-# Create connection with PostgreSQL
-engine = create_engine(
+def create_app_engine(database_url: str, debug: bool, app_env: str):
+    engine_options = {
+        "pool_pre_ping": True,
+        "echo": debug,
+    }
+
+    if app_env.casefold() == "production":
+        engine_options.update(
+            poolclass=NullPool,
+            connect_args={
+                "prepare_threshold": None,
+                "sslmode": "require",
+            },
+        )
+
+    return create_engine(database_url, **engine_options)
+
+
+engine = create_app_engine(
     settings.DATABASE_URL,
-    pool_pre_ping=True,
-    echo=settings.DEBUG
+    debug=settings.DEBUG,
+    app_env=settings.APP_ENV,
 )
 
-# Create database sessions
 SessionLocal = sessionmaker(
     autocommit=False,
     autoflush=False,
-    bind=engine
+    bind=engine,
 )
 
-# Base class for database models
 Base = declarative_base()
 
 
-# Dependency for FastAPI routes
 def get_db():
     db = SessionLocal()
-
     try:
         yield db
     finally:

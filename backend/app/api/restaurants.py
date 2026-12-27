@@ -19,6 +19,7 @@ router = APIRouter(
 @router.get("/search", response_model=list[RestaurantSearchResult])
 def search_restaurants(
     cuisine: str | None = None,
+    dish_name: str | None = None,
     veg_only: bool = False,
     min_rating: float = Query(default=0, ge=0, le=5),
     max_dish_price: float | None = Query(default=None, gt=0),
@@ -55,6 +56,12 @@ def search_restaurants(
     for allergen in profile.allergens:
         dish_conditions.append(
         ~cast(Dish.allergens, JSONB).contains([allergen])
+    )
+
+    # Apply the requested dish-name filter
+    if dish_name:
+        dish_conditions.append(
+        Dish.name.ilike(f"%{dish_name.strip()}%")
     )
 
     # Apply the maximum price to individual dishes

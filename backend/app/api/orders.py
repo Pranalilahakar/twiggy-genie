@@ -108,6 +108,15 @@ def create_order_preview(
     current_user=Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
+    return create_order_preview_for_user(current_user=current_user, db=db)
+
+
+def create_order_preview_for_user(
+    current_user,
+    db: Session,
+    *,
+    budget_override: Decimal | None = None,
+):
     profile = _get_user_profile(current_user, db)
 
     cart = db.query(Cart).filter(Cart.user_id == current_user.id).first()
@@ -170,7 +179,9 @@ def create_order_preview(
     subtotal = subtotal.quantize(TWO_PLACES)
     delivery_fee = DEFAULT_DELIVERY_FEE.quantize(TWO_PLACES)
     grand_total = (subtotal + delivery_fee).quantize(TWO_PLACES)
-    user_budget = Decimal(profile.budget).quantize(TWO_PLACES)
+    user_budget = Decimal(
+        budget_override if budget_override is not None else profile.budget
+    ).quantize(TWO_PLACES)
     budget_exceeded = grand_total > user_budget
     high_value_required = grand_total > HIGH_VALUE_THRESHOLD
 
@@ -182,7 +193,7 @@ def create_order_preview(
     elif budget_exceeded:
         confirmation_message = (
             f"Order total (₹{grand_total}) exceeds your budget (₹{user_budget}). "
-            "Explicit confirmation is required before placing this order."
+            "This order cannot be placed within the applicable budget."
         )
     else:
         confirmation_message = (
@@ -293,6 +304,15 @@ def place_order(
             )
 
         grand_total = Decimal(preview.grand_total).quantize(TWO_PLACES)
+        if preview.budget_exceeded:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=(
+                    f"Order total (₹{grand_total}) exceeds the applicable "
+                    f"budget (₹{Decimal(preview.user_budget).quantize(TWO_PLACES)})."
+                ),
+            )
+
         if grand_total > HIGH_VALUE_THRESHOLD and not payload.high_value_confirmed:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,

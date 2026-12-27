@@ -11,7 +11,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.models import User, UserProfile
+from app.models import Restaurant, User, UserProfile
 
 
 router = APIRouter(
@@ -44,6 +44,21 @@ def create_eval_token(
     request: EvalTokenRequest,
     db: Session = Depends(get_db)
 ):
+    # Validate the requested city before creating any user.
+    requested_city = request.city.strip()
+    restaurant = db.query(Restaurant).filter(
+        Restaurant.city.ilike(requested_city)
+    ).first()
+
+    if restaurant is None:
+        raise HTTPException(
+            status_code=422,
+            detail="This city is not currently supported.",
+        )
+
+    # Use the canonical city spelling from the restaurant dataset.
+    selected_city = restaurant.city
+
     # Generate a secure random token
     token = secrets.token_urlsafe(32)
 
@@ -66,7 +81,7 @@ def create_eval_token(
             user_id=new_user.id,
             diet=request.diet,
             allergens=request.allergens,
-            city=request.city.strip(),
+            city=selected_city,
             budget=request.budget
         )
 

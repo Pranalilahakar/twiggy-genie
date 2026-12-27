@@ -26,3 +26,23 @@ dist/
 *.log
 .DS_Store
 Thumbs.db
+
+# Keep safe environment templates in Git
+!.env.example
+!**/.env.example
+# Generated browser test results
+frontend/test-results/
+# Local evaluation backups
+backend/app/evals/backup_before_agent_fix/
+*.bak
+
+# Vercel project configuration and local deployment metadata
+.vercel/
+
+.vercel
+.env*
+
+*.city-backup
+
+!.env.example
+!**/.env.example
